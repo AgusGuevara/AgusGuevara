@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agustin Guevara</title>
+<meta name="description" content="Agustin Guevara — front end developer in Buenos Aires. Interfaces for geospatial data at Dymaxion Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   Quiet, small, white.
+  IDEA    A gallery where the exhibits are the jobs.
+  PICTURE Grey 5:6 tiles holding a tiny white "screenshot" of each job.
+  COLOUR  #fff ground, #000 ink, rgba(0,0,0,.3/.4) secondary, rgba(0,0,0,.05) tiles.
+  TYPE    PP Neue Montreal 500 (Inter fallback) at 12 / 14 / 16px. LAYOUT fixed 340/400px aside + grid.
+*/
+@font-face{font-family:"PP Neue Montreal";src:local("PP Neue Montreal Medium"),local("PPNeueMontreal-Medium"),url(fonts/PPNeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--background:#fff;--foreground:#000;--muted:rgba(0,0,0,.3);--faint:rgba(0,0,0,.4);--tile:rgba(0,0,0,.05);--fs:12px;--lh:1.6}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{font-family:"PP Neue Montreal","Inter",system-ui,-apple-system,sans-serif;font-weight:500;line-height:1.5;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.muted{color:var(--muted)}
+.hov{transition:color .2s}.hov:hover{color:#000}
+.fade{transition:opacity .2s}.fade:hover{opacity:.5}
+
+main{min-height:100vh;display:flex;flex-direction:column}
+aside{width:100%;padding:16px;display:flex;flex-direction:column;background:#fff}
+.top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px}
+h1{font-size:var(--fs);font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.mono{font-size:var(--fs);letter-spacing:.02em;margin-top:4px}
+nav{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs)}
+.copy{flex:1}
+.copy p,.copy .lines{font-size:var(--fs);line-height:var(--lh)}
+.mb5{margin-bottom:20px}.mb6{margin-bottom:24px}
+.wide{display:none}
+footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-height:1.625}
+.foot-sm{display:flex;justify-content:space-between}
+.foot-lg{display:none}
+.foot-lg p+p{margin-top:4px}
+
+.content{width:100%;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px}
+.card{display:block;width:100%;cursor:pointer}
+.shot{width:100%;aspect-ratio:5/6;display:flex;align-items:center;justify-content:center;background:var(--tile);margin-bottom:10px;transition:opacity .2s}
+.card:hover .shot{opacity:.6}
+.page{position:relative;width:72%;height:78.67%;overflow:hidden;border:1px solid rgba(0,0,0,.03);background:#fff;padding:9% 8%;display:flex;flex-direction:column;font-size:clamp(7px,.75vw,9.5px);line-height:1.4}
+.page .row{display:flex;justify-content:space-between;margin-bottom:14%}
+.page .big{font-size:2.1em;line-height:1.05;letter-spacing:-.02em;margin-bottom:8%}
+.page .stack{margin-top:auto}
+.meta{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px}
+.meta h3{font-size:inherit;font-weight:500}
+.meta span{display:flex;align-items:center;gap:4px;color:var(--muted);transition:color .15s}
+.card:hover .meta span{color:#000}
+
+.index{margin-top:56px;max-width:620px;font-size:var(--fs);line-height:var(--lh)}
+.index h2{font-size:inherit;font-weight:500;margin-bottom:20px}
+.entry{padding:14px 0;border-top:1px solid rgba(0,0,0,.06);scroll-margin-top:24px}
+.entry .hd{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.entry .hd span:last-child{white-space:nowrap}
+.entry p{color:var(--muted)}
+.entry:target p{color:#000}
+.stack-list{columns:2;column-gap:32px}
+.stack-list p{break-inside:avoid;display:flex;justify-content:space-between;gap:8px}
+
+@media (min-width:850px){
+  :root{--fs:14px}
+  main{flex-direction:row}
+  aside{position:fixed;left:0;top:0;width:340px;height:100vh;overflow-y:auto;padding:32px}
+  .wide{display:block}.wide.flex{display:flex}
+  .foot-sm{display:none}.foot-lg{display:block}
+  .content{margin-left:340px;padding:32px}
+  .grid{grid-template-columns:repeat(auto-fit,250px);column-gap:32px;row-gap:24px}
+  .card{width:250px}
+  .page{font-size:9px}
+  .meta{font-size:14px}
+}
+@media (min-width:1250px){
+  :root{--fs:16px;--lh:1.4}
+  aside{width:400px}
+  .top{margin-bottom:48px}
+  .content{margin-left:400px;padding:40px}
+}
+@media (max-width:520px){.stack-list{columns:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <aside>
+    <div class="top">
+      <div>
+        <h1>Agustin Guevara</h1>
+        <div class="mono muted">AG</div>
+      </div>
+      <nav>
+        <a class="fade" href="https://github.com/AgusGuevara/website/blob/main/src/assets/files/Agustin-Thomas-Guevara-CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        <a class="muted hov" href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="copy">
+      <p class="mb5">Front end developer in Buenos Aires. I build the maps and screens that make geospatial data readable at Dymaxion Labs.</p>
+      <div class="lines muted mb6">
+        <p>Readable, solid code.</p>
+        <p>Interfaces that match the design.</p>
+        <p>Teams you can share a beer with.</p>
+      </div>
+      <p class="wide mb5">Self-taught since 2018. Seven years shipping React.</p>
+      <div class="wide flex muted">
+        <a class="hov" href="https://github.com/AgusGuevara" target="_blank" rel="noopener noreferrer">GitHub</a><span>,&nbsp;</span>
+        <a class="hov" href="https://linkedin.com/in/agusguevara" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>,&nbsp;</span>
+        <a class="hov" href="https://instagram.com/agustguevara" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="foot-sm"><p>Villa Urquiza, Buenos Aires.</p><p>By <a class="hov" href="https://github.com/AgusGuevara" target="_blank" rel="noopener noreferrer">Agustin</a></p></div>
+      <div class="foot-lg">
+        <p>Villa Urquiza, Buenos Aires.</p>
+        <p>Last updated 12/06/26</p>
+        <p>By <a class="hov" href="https://github.com/AgusGuevara" target="_blank" rel="noopener noreferrer">Agustin Guevara</a></p>
+      </div>
+    </footer>
+  </aside>
+
+  <div class="content">
+    <div class="grid" id="grid"></div>
+
+    <section class="index" id="work">
+      <h2>Work</h2>
+      <div id="entries"></div>
+    </section>
+
+    <section class="index" id="stack">
+      <h2>Stack</h2>
+      <div class="stack-list" id="tools"></div>
+    </section>
+
+    <section class="index" id="learning">
+      <h2>Still learning</h2>
+      <div class="lines muted" id="learn"></div>
+    </section>
+
+    <section class="index" id="contact">
+      <h2>Contact</h2>
+      <p class="muted mb5">Need a front end developer? Write to <a class="hov" style="color:#000" href="mailto:agusguevara97@gmail.com">agusguevara97@gmail.com</a> or find me on <a class="hov" style="color:#000" href="https://linkedin.com/in/agusguevara" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+      <p class="muted">Off screen: football at an amateur club, weightlifting, videogames, music.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  const arrow = '<svg width="16" height="16" viewBox="0 0 256 256" fill="none" aria-hidden="true"><line x1="64" y1="192" x2="192" y2="64" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></line><polyline points="88 64 192 64 192 168" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>';
+
+  const jobs = [
+    { id: 'dymaxion', company: 'Dymaxion Labs', years: '2024—Now', dates: 'Oct 2024 — Present',
+      role: 'Front End Developer', tag: 'Geospatial', stack: 'React, Angular, Next.js, deck.gl, turf.js',
+      info: 'Dymaxion Labs turns satellite imagery into answers: machine learning and big data pipelines that detect and measure what is happening on the ground, for governments, development banks and companies. I own the front end side of those products. That means the web maps where the results live: rendering large layers of detections and imagery with deck.gl, measuring, clipping and filtering geometries in the browser with turf.js, and keeping it fast. Day to day I implement UI/UX precisely from design, maintain what is already shipped and add new features, across React, Angular and Next.js apps written in TypeScript.' },
+    { id: 'around', company: 'Around', years: '2022—2024', dates: 'Apr 2022 — Jul 2024',
+      role: 'Front End Developer', tag: 'Broadcast', stack: 'React, Redux-Saga, jQuery, Cypress',
+      info: 'Around | The Broadcast Revolution. A fully local team and many projects, all JavaScript: vanilla JS with jQuery, React with Redux and Sagas, some Node.js. Wrote end-to-end tests in Cypress, styled with Styled Components, CSS Modules and Sass. OKRs as a company, Kanban and agile rituals in Jira as a team. Where I grew the soft skills: communication, time tracking, working as a team above all.' },
+    { id: 'globant', company: 'Globant', years: '2021—2022', dates: 'Aug 2021 — Apr 2022',
+      role: 'Web UI Engineer', tag: 'Disney', stack: 'React, Next.js, AG Grid, MUI',
+      info: 'Remote team working for Disney on the UI panel of Xavier, a data normalizer microservice. Co-developed new features and fixed bugs with React, Next.js, AG Grid and Material UI, plus some Node.js on the back end. Worked closely with PM, UX/UI and the back end team.' },
+    { id: 'softvision', company: 'Cognizant Softvision', years: '2019—2021', dates: 'Sep 2019 — Aug 2021',
+      role: 'Web Software Engineer', tag: 'First job', stack: 'React, Next.js, Styled Components',
+      info: 'First job in tech, with a mixed local and remote team. Built a single page app for Shell to monitor and control tanks and mineral processing stations, an internal HR tool, and design iterations on the Cognizant Softvision website. HTML, CSS, JavaScript and React, following designs in Figma and Zeplin.' }
+  ];
+
+  const tools = [
+    ['JavaScript', '7 years'], ['TypeScript', 'Daily'], ['React', '7 years'], ['Angular', 'Dymaxion'],
+    ['Next.js', 'Several apps'], ['deck.gl', 'Maps'], ['turf.js', 'Geometry'], ['HTML & CSS', '7 years'],
+    ['Sass', 'Years'], ['Redux', '2+ years'], ['jQuery', '2+ years'], ['Cypress', 'E2E'],
+    ['Node.js & Express', 'Some'], ['Python', 'Learning'], ['Docker', 'Learning'], ['Git, GitHub, GitLab', 'Daily'],
+    ['Jira', 'Daily'], ['Figma', 'Daily']
+  ];
+
+  const learn = ['freeCodeCamp, where it started.', 'Plataforma 5 and CourseIt, where it got serious.', 'Frontend Masters and Boot.dev, to stay sharp.', 'UTN, UI/UX design.', 'Interaction Design Foundation.'];
+
+  document.getElementById('grid').innerHTML = jobs.map(j => `
+    <a class="card" href="#${j.id}">
+      <div class="shot"><div class="page">
+        <div class="row"><span>${j.tag}</span><span class="muted">${j.years}</span></div>
+        <div class="big">${j.company}</div>
+        <div class="muted">${j.role}</div>
+        <div class="stack muted">${j.stack}</div>
+      </div></div>
+      <div class="meta"><h3>${j.company}</h3><span>Read${arrow}</span></div>
+    </a>`).join('');
+
+  document.getElementById('entries').innerHTML = jobs.map(j => `
+    <div class="entry" id="${j.id}">
+      <div class="hd"><span>${j.company} <span class="muted">— ${j.role}</span></span><span class="muted">${j.dates}</span></div>
+      <p>${j.info}</p>
+    </div>`).join('');
+
+  document.getElementById('tools').innerHTML = tools.map(([t, x]) => `<p><span>${t}</span><span class="muted">${x}</span></p>`).join('');
+  document.getElementById('learn').innerHTML = learn.map(l => `<p>${l}</p>`).join('');
+}
+</script>
+</body>
+</html>
