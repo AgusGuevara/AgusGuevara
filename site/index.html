@@ -63,8 +63,7 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
 .entry .hd span:last-child{white-space:nowrap}
 .entry p{color:var(--muted)}
 .entry:target p{color:#000}
-.stack-list{columns:2;column-gap:32px}
-.stack-list p{break-inside:avoid;display:flex;justify-content:space-between;gap:8px}
+.tools p{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
 
 @media (min-width:850px){
   :root{--fs:14px}
@@ -84,7 +83,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
   .top{margin-bottom:48px}
   .content{margin-left:400px;padding:40px}
 }
-@media (max-width:520px){.stack-list{columns:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -137,7 +135,7 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
 
     <section class="index" id="stack">
       <h2>Stack</h2>
-      <div class="stack-list" id="tools"></div>
+      <div class="tools" id="tools"></div>
     </section>
 
     <section class="index" id="learning">
@@ -173,11 +171,12 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
   ];
 
   const tools = [
-    ['JavaScript', '7 years'], ['TypeScript', 'Daily'], ['React', '7 years'], ['Angular', 'Dymaxion'],
-    ['Next.js', 'Several apps'], ['deck.gl', 'Maps'], ['turf.js', 'Geometry'], ['HTML & CSS', '7 years'],
-    ['Sass', 'Years'], ['Redux', '2+ years'], ['jQuery', '2+ years'], ['Cypress', 'E2E'],
-    ['Node.js & Express', 'Some'], ['Python', 'Learning'], ['Docker', 'Learning'], ['Git, GitHub, GitLab', 'Daily'],
-    ['Jira', 'Daily'], ['Figma', 'Daily']
+    ['Languages', 'TypeScript, JavaScript, HTML, CSS'],
+    ['Frameworks', 'React, Next.js, Angular'],
+    ['Maps', 'deck.gl, turf.js'],
+    ['Testing', 'Cypress'],
+    ['Tooling', 'Git, GitHub, Figma, Jira'],
+    ['AI', 'Claude Code, MCP connectors for Jira, Slack and Amplitude']
   ];
 
   const learn = ['freeCodeCamp, where it started.', 'Plataforma 5 and CourseIt, where it got serious.', 'Frontend Masters and Boot.dev, to stay sharp.', 'UTN, UI/UX design.', 'Interaction Design Foundation.'];
