@@ -11,10 +11,10 @@
 <style>
 /*
   VOICE   Quiet, small, white.
-  IDEA    A gallery where the exhibits are the jobs.
-  PICTURE Grey 5:6 tiles holding a tiny white "screenshot" of each job.
+  IDEA    A plain index of work beside a fixed about-me sidebar.
+  PICTURE None: the text is the page.
   COLOUR  #fff ground, #000 ink, rgba(0,0,0,.3/.4) secondary, rgba(0,0,0,.05) tiles.
-  TYPE    PP Neue Montreal 500 (Inter fallback) at 12 / 14 / 16px. LAYOUT fixed 340/400px aside + grid.
+  TYPE    PP Neue Montreal 500 (Inter fallback) at 12 / 14 / 16px. LAYOUT fixed 340/400px aside + text column.
 */
 @font-face{font-family:"PP Neue Montreal";src:local("PP Neue Montreal Medium"),local("PPNeueMontreal-Medium"),url(fonts/PPNeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light;--background:#fff;--foreground:#000;--muted:rgba(0,0,0,.3);--faint:rgba(0,0,0,.4);--tile:rgba(0,0,0,.05);--fs:12px;--lh:1.6}
@@ -43,18 +43,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
 .foot-lg p+p{margin-top:4px}
 
 .content{width:100%;padding:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px}
-.card{display:block;width:100%;cursor:pointer}
-.shot{width:100%;aspect-ratio:5/6;display:flex;align-items:center;justify-content:center;background:var(--tile);margin-bottom:10px;transition:opacity .2s}
-.card:hover .shot{opacity:.6}
-.page{position:relative;width:72%;height:78.67%;overflow:hidden;border:1px solid rgba(0,0,0,.03);background:#fff;padding:9% 8%;display:flex;flex-direction:column;font-size:clamp(7px,.75vw,9.5px);line-height:1.4}
-.page .row{display:flex;justify-content:space-between;margin-bottom:14%}
-.page .big{font-size:2.1em;line-height:1.05;letter-spacing:-.02em;margin-bottom:8%}
-.page .stack{margin-top:auto}
-.meta{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px}
-.meta h3{font-size:inherit;font-weight:500}
-.meta span{display:flex;align-items:center;gap:4px;color:var(--muted);transition:color .15s}
-.card:hover .meta span{color:#000}
 
 .index{margin-top:56px;max-width:620px;font-size:var(--fs);line-height:var(--lh)}
 .index h2{font-size:inherit;font-weight:500;margin-bottom:20px}
@@ -63,6 +51,7 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
 .entry .hd span:last-child{white-space:nowrap}
 .entry p{color:var(--muted)}
 .entry:target p{color:#000}
+.index:first-child{margin-top:0}
 .tools p{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
 
 @media (min-width:850px){
@@ -72,10 +61,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
   .wide{display:block}.wide.flex{display:flex}
   .foot-sm{display:none}.foot-lg{display:block}
   .content{margin-left:340px;padding:32px}
-  .grid{grid-template-columns:repeat(auto-fit,250px);column-gap:32px;row-gap:24px}
-  .card{width:250px}
-  .page{font-size:9px}
-  .meta{font-size:14px}
 }
 @media (min-width:1250px){
   :root{--fs:16px;--lh:1.4}
@@ -126,8 +111,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
   </aside>
 
   <div class="content">
-    <div class="grid" id="grid"></div>
-
     <section class="index" id="work">
       <h2>Work</h2>
       <div id="entries"></div>
@@ -149,8 +132,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
 
 <script>
 {
-  const arrow = '<svg width="16" height="16" viewBox="0 0 256 256" fill="none" aria-hidden="true"><line x1="64" y1="192" x2="192" y2="64" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></line><polyline points="88 64 192 64 192 168" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>';
-
   const jobs = [
     { id: 'dymaxion', company: 'Dymaxion Labs', years: '2024—Now', dates: 'Oct 2024 — Present',
       role: 'Full Stack Developer', tag: 'Agtech', stack: 'Next.js, Django, MapLibre, Azure',
@@ -178,17 +159,6 @@ footer{margin-top:auto;padding-top:24px;font-size:12px;color:var(--faint);line-h
     ['AI', 'Claude Code, MCP connectors for Jira, Slack and Amplitude']
   ];
 
-
-  document.getElementById('grid').innerHTML = jobs.map(j => `
-    <a class="card" href="#${j.id}">
-      <div class="shot"><div class="page">
-        <div class="row"><span>${j.tag}</span><span class="muted">${j.years}</span></div>
-        <div class="big">${j.company}</div>
-        <div class="muted">${j.role}</div>
-        <div class="stack muted">${j.stack}</div>
-      </div></div>
-      <div class="meta"><h3>${j.company}</h3><span>Read${arrow}</span></div>
-    </a>`).join('');
 
   document.getElementById('entries').innerHTML = jobs.map(j => `
     <div class="entry" id="${j.id}">
